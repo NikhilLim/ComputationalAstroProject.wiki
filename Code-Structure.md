@@ -11,4 +11,5 @@ This function takes as an input, the address of the spectrum file, which is assu
 * sigmaclipping(wavelengths, fluxes, alpha, tolerance, maxIterations). This function is called internally by the readingAndReadyingData function. It cleans the data by identifying and removing non-physical spikes that could skew the cross-correlation results. 
 * makeOverlap(observedWavelengths, observedFluxes, templateWavelengths, templateFluxes). This function takes the template and observed spectra, and only keeps the parts where they overlap in wavelength range. Points where they don't overlap would not be very valuable during cross correlation and would add significant run time depending on file size.
 * interpolation(observedWavelengths, observedFluxes, templateWavelengths, templateFluxes). This function takes the two spectra as numpy arrays and performs interpolation to put them on the same wavelength grid; it makes observed and template fluxes points that are associated with a common wavelength array. This wavelength array is logarithmic, as this allows for easier linear velocity calculations.
-*
+
+**ccf.py**
