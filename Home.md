@@ -8,4 +8,6 @@ Radial velocity measurements are key for understanding many different types of s
 
 This code takes two 1D echelle spectra from LCO telescopes as input. One of these spectra is the spectra for which the LCO pipeline failed and radial velocity must be determined (referred to as the observational spectra). The other is an observation of the same star for which the LCO pipeline successfully determined the radial velocity (referred to as the template spectra). It performs cross correlation and calculates the radial velocity of the observed spectra using the known radial velocity of the template spectra.
 
+The tests for this project are outlined in the testingNotebook.ipynb file in the Testing folder.
+
 AI Disclosure: I used AI for some debugging and help showing me how to implement some of the equations from the proposal/ improving them. For example, my radial velocity values were consistently slightly off from expected results until AI recommended I add an additive scaling term to my Gaussian model, which fixed the issue.
