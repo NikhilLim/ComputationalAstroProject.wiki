@@ -13,3 +13,15 @@ This function takes as an input, the address of the spectrum file, which is assu
 * interpolation(observedWavelengths, observedFluxes, templateWavelengths, templateFluxes). This function takes the two spectra as numpy arrays and performs interpolation to put them on the same wavelength grid; it makes observed and template fluxes points that are associated with a common wavelength array. This wavelength array is logarithmic, as this allows for easier linear velocity calculations.
 
 **ccf.py**
+
+This file contains most of the math required to perform cross correlation and calculate radial velocity. It finds pixel/wavelength shift between the observed and template spectra that maximizes a gaussian function fit to the cross correlation values.
+
+* maxLagRange(velocityMax, wavelengthGrid). This function determines the pixel/wavelength shifts that the cross correlation will be performed over. Without this, the code was taking forever because it had to loop through too many pixel shifts. It limits the code to outputing physical radial velocities as well.
+* performCCF(observedFluxes, templateFluxes, wavelength). This function performs the cross correlation. It iterates through the lag range, sliding the template spectrum around. It returns the cross correlation value, which is basically a total of pixel "crossover" between the two spectra at any given lag.
+* least_squares_fit(x, y, model, guess), gaussian(k, A, k0, sigma, C), fitGaussian((lags, ccfValues). These functions together lay out the gaussian form that the cross correlation values will be fit to and uses least squares fitting and an initial guess to get the parameters for a gaussian curve that best models the cross correlation data.
+* calculateFinalRV(k0, wavelengthGrid, templateRV, barycorrObs, barycorrTemp). This function uses the results of the gaussian fitting and the template's radial velocity to find the observed radial velocity. It also factors in the barycentric correction of both observations.
+* rvError(observedFluxes, templateFluxes, wavelengthGrid, A). This function calculates error on the radial velocity. It uses the fluxes, the result of the gaussian fitting, and it approximates a derivative numerically in the process.
+
+**radialVelocityCalc.py**
+
+This is essentially the main file that bridges the two other files. It has a main function that takes the command line inputs, calls the other files' functions, and outputs the results. It also has a helper function that reads the input files' headers to find the barycentric corrections to apply and template velocity.
