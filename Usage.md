@@ -10,4 +10,4 @@ One thing to note is that the code limits the possible velocity values to 200 km
 
 **Outputs**
 
-The code prints the radial velocity of the observed spectrum and associated error to the terminal. It also saves a graph of the cross correlation values vs. pixel lag with the gaussian fit plotted over it as ccf_plot.png.
+The code prints the radial velocity of the observed spectrum and associated error to the terminal. Both of these values are in meters per second. The code also saves a graph of the cross correlation values vs. pixel lag with the gaussian fit plotted over it as ccf_plot.png.
